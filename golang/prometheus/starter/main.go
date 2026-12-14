@@ -7,7 +7,6 @@ import (
 	"time"
 
 	"github.com/google/uuid"
-
 	"go.temporal.io/sdk/client"
 
 	metrics "github.com/temporalio/samples-go/prometheus"
@@ -47,8 +46,13 @@ func startWF(c client.Client) {
 		ID:        "metrics_workflowID_" + uuid.New().String()[0:8],
 		TaskQueue: "metrics",
 	}
-
-	we, err := c.ExecuteWorkflow(context.Background(), workflowOptions, metrics.Workflow)
+	req := metrics.Request{
+		ReadFile:           true,
+		ScheduledTimeNanos: time.Now().UnixNano(),
+		FileName:           "100kb.txt",
+		//FileName: "4mb.txt",
+	}
+	we, err := c.ExecuteWorkflow(context.Background(), workflowOptions, metrics.Workflow, req)
 	if err != nil {
 		log.Fatalln("Unable to execute workflow.", err)
 	}

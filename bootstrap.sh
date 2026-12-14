@@ -65,8 +65,8 @@ mkdir -p charts
     helm pull oci://quay.io/jetstack/charts/cert-manager --version 1.20.2 -d charts/
 [ -f charts/temporal-worker-controller-crds-0.26.0.tgz ] || \
     helm pull oci://docker.io/temporalio/temporal-worker-controller-crds --version 0.26.0 -d charts/
-[ -f charts/temporal-proxy-0.2.0.tgz ] || \
-    helm pull temporal-proxy --repo https://go.temporal.io/helm-charts --version 0.2.0 -d charts/
+[ -f charts/temporal-proxy-0.2.1.tgz ] || \
+    helm pull temporal-proxy --repo https://go.temporal.io/helm-charts --version 0.2.1 -d charts/
 
 # Install cert-manager
 echo "🔐 Installing cert-manager..."
@@ -131,7 +131,7 @@ echo "✅ temporal-proxy API key secret created"
 
 # Install temporal-proxy
 echo "🔀 Installing temporal-proxy..."
-helm install temporal-proxy charts/temporal-proxy-0.2.0.tgz \
+helm install temporal-proxy charts/temporal-proxy-0.2.1.tgz \
     --namespace default \
     -f helm/proxy/values.yaml \
     --wait

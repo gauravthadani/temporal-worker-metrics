@@ -7,3 +7,6 @@ temporal-certs/
 api_key
 api_key_metrics
 charts/
+.DS_Store
+golang/starter
+golang/worker

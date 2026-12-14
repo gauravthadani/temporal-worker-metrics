@@ -14,8 +14,8 @@ spec:
   sunset: {}
   workerOptions:
     connectionRef:
-      name: {{ .Values.connectionRef | default "proxy" }}
-    temporalNamespace: gaurav-test
+      name: {{ .Values.connectionRef | default "local" }}
+    temporalNamespace: default
     {{- if .Values.buildID }}
     unsafeCustomBuildID: {{ .Values.buildID }}
     {{- end }}

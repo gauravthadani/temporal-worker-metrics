@@ -1,5 +1,7 @@
 image:
-  tag: v0.4.1
+  tag: v0.8.0
+
+  requriresEncryption: true
 
 livenessProbe:
   httpGet: null
@@ -20,6 +22,7 @@ config:
   upstreams:
     - name: local
       hostPort: temporal:7233
+      insecure: true
     - name: cloud
       hostPort: ca-central-1.aws.api.temporal.io:7233
       tls: {}
@@ -33,7 +36,7 @@ config:
               name: temporal-proxy-api-key
               key: api_key
   encryption:
-    enabled: true
+    enabled: false
     default:
       uri: testing://e4t-WGqNmFPr8lJ2OYYsDBHzQLZCezmnFGT0hFdZHHM=
       duration: 1h
